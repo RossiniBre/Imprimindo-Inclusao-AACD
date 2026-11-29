@@ -1,0 +1,512 @@
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* ===== Casco: na home o header e o <main> do casco somem ===== */
+body:has(main > .home) > header {
+    display: none;
+}
+
+/* Imagem de chamada (antes estava duplicada; mantida a versão com altura fixa) */
+.imagem-PII {
+    width: 100%;
+    max-width: 100%;
+    height: 430px;
+    object-fit: cover;
+    object-position: center 45%;
+    border-radius: 24px;
+    display: block;
+}
+
+.foto-atuacao {
+    min-height: 380px;
+}
+
+.foto-atuacao img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+main:has(> .home) {
+    padding: 0;
+}
+
+#conteudo {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* ===== Estrutura ===== */
+.home {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.vista { flex: 1; }
+.vista[hidden] { display: none !important; }
+
+/* ===== Header ===== */
+.main-header {
+    width: 100%;
+    background-color: var(--cor-cabecalho);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo dentro de uma bola branca */
+#imagem_aacd {
+    box-sizing: border-box;
+    width: 46px;
+    height: 46px;
+    padding: 6px;
+    border-radius: 50%;
+    background: var(--cor-superficie);
+    object-fit: contain;
+}
+
+.nav-home { gap: 1.75rem; }
+
+/* Texto branco sobre o vermelho (contraste ~5,9:1) */
+.link-nav {
+    position: relative;
+    background: none;
+    border: 0;
+    padding: 0.5rem 0;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Indicador amarelo no hover/foco (o fundo não muda) */
+.link-nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cor-botao-principal);
+    transition: width 0.2s;
+}
+
+.link-nav:hover,
+.link-nav:focus-visible { color: #fff; }
+
+.link-nav:hover::after,
+.link-nav:focus-visible::after { width: 100%; }
+
+.link-nav:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Botão Entrar: pílula com contorno branco; no hover/foco o contorno fica amarelo */
+.link-perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 1rem;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.link-perfil:hover,
+.link-perfil:focus-visible {
+    background: transparent;
+    border-color: var(--cor-botao-principal);
+    color: #fff;
+}
+
+.link-perfil:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ===== Botão principal (usado no "Quero doar") ===== */
+.btn-doe {
+    border-width: 2px;
+    background-color: var(--cor-cabecalho);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-doe:hover {
+    background-color: #a3001b;
+    color: #FFFFFF;
+}
+
+/* ===== Imagem/texto de chamada PII ===== */
+.container-imagem {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.texto-imagem {
+    position: absolute;
+    bottom: 5%;
+    left: 25%;
+    color: white;
+    z-index: 1;
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
+    /* garante leitura independente da foto */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+/* ===== Nossa atuação ===== */
+.section-title {
+    font-weight: 800;
+    color: var(--cor-texto);
+}
+
+.col-atuacao {
+    display: flex;
+    flex-direction: column;
+}
+
+.grade-atuacao {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.card-atuacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.card-atuacao i {
+    font-size: 2rem;
+    color: var(--cor-cabecalho);
+    margin-bottom: 10px;
+}
+
+.card-atuacao h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--cor-texto);
+}
+
+.btn-link {
+    color: var(--cor-cabecalho);
+    text-decoration: none;
+}
+
+.btn-link:hover { color: #ac0b26; }
+
+/* ===== Banner curvo de doação ===== */
+.banner-curvo {
+    background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.25)), url('https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80') center/cover;
+    border-radius: 24px;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.curved-box {
+    background-color: var(--cor-superficie);
+    padding: 50px 40px;
+    border-radius: 0 160px 160px 0;
+    max-width: 520px;
+    box-shadow: 6px 0 20px rgba(0,0,0,0.12);
+}
+
+/* #595F65 sobre branco ~6,5:1 (o #6c757d anterior ficava no limite) */
+.aviso-doacao {
+    font-size: 0.85rem;
+    color: #595f65;
+}
+
+/* ===== Rodapé ===== */
+.rodape {
+    width: 100%;
+    margin-top: auto;
+    background: var(--cor-cabecalho);
+    color: #fff;
+    border-top: 4px solid orange;
+    padding: 2.5rem 0 1.75rem;
+}
+
+/* Título em branco (contraste garantido) com traço amarelo mantendo a identidade */
+.rodape h6 {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--cor-botao-principal);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.rodape-link {
+    position: relative;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.rodape-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: var(--cor-botao-principal);
+    transition: width 0.2s;
+}
+
+.rodape-link:hover::after,
+.rodape-link:focus-visible::after { width: 100%; }
+
+.rodape-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Texto das unidades em branco (antes #d8d8d8, ~4,1:1) */
+.rodape-unidades {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 2rem;
+    font-size: 0.95rem;
+    color: #fff;
+}
+
+.rodape-unidades li {
+    padding: 0.2rem 0;
+    break-inside: avoid;
+}
+
+/* ===== Botão voltar ao topo (vazado, integrado ao vermelho) ===== */
+.btn-topo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-topo i {
+    transition: transform 0.2s;
+}
+
+.btn-topo:hover,
+.btn-topo:focus-visible {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #fff;
+}
+
+.btn-topo:hover i,
+.btn-topo:focus-visible i {
+    transform: translateY(-3px);
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 575.98px) {
+    .grade-atuacao { grid-template-columns: 1fr; }
+    .rodape-unidades { columns: 1; }
+    .texto-imagem { font-size: 18px; left: 10%; }
+    .curved-box { border-radius: 0 80px 80px 0; padding: 36px 28px; }
+}
+
+/* ===== Movimento reduzido ===== */
+@media (prefers-reduced-motion: reduce) {
+    .link-nav::after,
+    .rodape-link::after,
+    .link-perfil,
+    .btn-topo,
+    .btn-topo i {
+        transition: none;
+    }
+
+    .btn-topo:hover i,
+    .btn-topo:focus-visible i {
+        transform: none;
+    }
+}
+
+/* ===== Modo alto contraste ===== */
+body.high-contrast {
+    background-color: #000000 !important;
+    color: #FFFF00 !important;
+}
+
+body.high-contrast .main-header,
+body.high-contrast .card-atuacao,
+body.high-contrast .curved-box,
+body.high-contrast .servico-card {
+    background-color: #121212 !important;
+    color: #FFFFFF !important;
+    border-color: #FFFF00 !important;
+}
+
+body.high-contrast .aviso-doacao,
+body.high-contrast .institucional-subtitulo,
+body.high-contrast .servico-card p {
+    color: #FFFFFF !important;
+}
+
+body.high-contrast .rodape {
+    background-color: #121212 !important;
+    border-top-color: #FFFF00 !important;
+}
+
+body.high-contrast .rodape h6 {
+    color: #FFFF00 !important;
+    border-bottom-color: #FFFF00 !important;
+}
+
+body.high-contrast .rodape-link,
+body.high-contrast .rodape-unidades {
+    color: #FFFFFF !important;
+}
+
+body.high-contrast .btn-doe {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .btn-topo {
+    background-color: #FFFF00 !important;
+    border-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .link-nav,
+body.high-contrast .link-perfil {
+    color: #FFFF00 !important;
+    border-color: #FFFF00 !important;
+}
+
+
+/* =========================================
+   PÁGINAS INSTITUCIONAIS (A AACD e Nossa atuação)
+========================================= */
+
+.pagina-institucional {
+    padding-bottom: 3rem;
+    min-height: 480px;
+}
+
+.pagina-institucional h1 {
+    margin-bottom: 0.5rem;
+}
+
+.institucional-subtitulo {
+    max-width: 46rem;
+    margin-bottom: 2rem;
+    color: var(--cor-texto-suave);
+}
+
+/* ===== A AACD ===== */
+.institucional-texto {
+    max-width: 46rem;
+}
+
+.institucional-texto h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.institucional-texto p {
+    line-height: 1.7;
+}
+
+/* ===== Nossa atuação ===== */
+.atuacao-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.servico-card {
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.servico-card i {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
+    color: var(--cor-cabecalho);
+}
+
+.servico-card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.servico-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--cor-texto-suave);
+}
+
+.institucional-secao {
+    margin-bottom: 2.5rem;
+}
+
+.institucional-titulo {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 991.98px) {
+    .atuacao-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+    .atuacao-grid { grid-template-columns: 1fr; }
+}

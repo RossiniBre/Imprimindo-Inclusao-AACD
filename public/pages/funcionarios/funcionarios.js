@@ -1,9 +1,4 @@
 // Tela Funcionários (só o admin).
-// Lista vem de GET /api/funcionarios:
-//   { id, nome, identificador, email, perfil, cargo, setor, ativo }
-// Cadastro: POST /api/funcionarios.
-// Edição: POST /api/usuario/nome, /api/usuario/identificador e /api/funcionario/editar.
-// Status: POST /api/conta/desativar | reativar. Exclusão: POST /api/conta/excluir.
 
 import { api } from '../../shared/js/api.js';
 
@@ -173,6 +168,11 @@ export function iniciar(container) {
       ? ''
       : `<button type="button" class="botao-linha botao-linha--excluir" data-acao="excluir" data-id="${f.id}">Excluir</button>`;
 
+      // Admin edita os próprios dados na tela de perfil, não aqui.
+    const botaoEditar = admin
+      ? ''
+      : `<button type="button" class="botao-linha" data-acao="editar" data-id="${f.id}">Editar</button>`;
+
     tr.innerHTML = `
       <td>
         <div class="pessoa">
@@ -190,7 +190,7 @@ export function iniciar(container) {
       <td>${chipStatus}</td>
       <td>
         <div class="acoes">
-          <button type="button" class="botao-linha" data-acao="editar" data-id="${f.id}">Editar</button>
+          ${botaoEditar}
           ${botaoStatus}
           ${botaoExcluir}
         </div>
@@ -276,7 +276,9 @@ export function iniciar(container) {
     const acao = botao.dataset.acao;
 
     if (acao === 'editar') {
-      abrirModalEditar(funcionarios.find((f) => f.id === id));
+      const alvo = funcionarios.find((f) => f.id === id);
+      if (alvo?.perfil === 'ADMIN') return;
+      abrirModalEditar(alvo);
       return;
     }
 
@@ -579,11 +581,27 @@ export function iniciar(container) {
 
   const campoSenhaExcluir = container.querySelector('#excluir-senha');
 
+  const olhoExcluir = container.querySelector('#excluir-olho');
+
+  function definirSenhaVisivel(visivel) {
+    campoSenhaExcluir.classList.toggle('visivel', visivel);
+    olhoExcluir.querySelector('.olho-aberto').toggleAttribute('hidden', visivel);
+    olhoExcluir.querySelector('.olho-fechado').toggleAttribute('hidden', !visivel);
+    olhoExcluir.setAttribute('aria-pressed', String(visivel));
+    olhoExcluir.setAttribute('aria-label', visivel ? 'Esconder senha' : 'Mostrar senha');
+  }
+
+  olhoExcluir.addEventListener('click', () => {
+    definirSenhaVisivel(!campoSenhaExcluir.classList.contains('visivel'));
+    campoSenhaExcluir.focus();
+  });
+
   function abrirModalExcluir(f) {
     if (!f) return;
     excluindoId = f.id;
     nomeExcluir.textContent = f.nome;
     campoSenhaExcluir.value = '';
+    definirSenhaVisivel(false);
     erroExcluir.hidden = true;
     modalExcluir.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -594,6 +612,7 @@ export function iniciar(container) {
     modalExcluir.hidden = true;
     document.body.style.overflow = '';
     campoSenhaExcluir.value = '';
+    definirSenhaVisivel(false);
     erroExcluir.hidden = true;
     botaoConfirmarExcluir.disabled = false;
     botaoConfirmarExcluir.textContent = 'Excluir funcionário';
@@ -637,6 +656,7 @@ export function iniciar(container) {
       erroExcluir.textContent = resposta.corpo?.erro ?? 'Não foi possível excluir. Tente de novo.';
       erroExcluir.hidden = false;
       campoSenhaExcluir.value = '';
+      definirSenhaVisivel(false);
       campoSenhaExcluir.focus();
     } catch {
       erroExcluir.textContent = 'Sem conexão com o servidor. Tente de novo em instantes.';

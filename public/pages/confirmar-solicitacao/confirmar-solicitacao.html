@@ -1,0 +1,161 @@
+<section class="nova-solicitacao confirmar-solicitacao">
+
+  <aside class="ns__painel">
+    <span class="ns__circulo ns__circulo--topo" aria-hidden="true"></span>
+    <span class="ns__circulo ns__circulo--baixo" aria-hidden="true"></span>
+
+    <div class="ns__marca">
+      <img src="/shared/img/logo-aacd.png" alt="AACD">
+      <span>AACD · Impressoras 3D</span>
+    </div>
+
+    <div class="ns__texto">
+      <h1>Nova solicitação de impressão</h1>
+      <p>Preencha as informações da peça e envie o pedido à empresa que vai imprimir.</p>
+    </div>
+
+    <ol class="ns__passos" aria-label="Passos da solicitação">
+      <li class="ns__passo ns__passo--feito">
+        <span class="ns__numero" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </span>
+        <span class="ns__passo-texto">
+          <strong>Dados da peça</strong>
+          <small>Arquivo, material e tamanho</small>
+        </span>
+      </li>
+      <li class="ns__passo ns__passo--feito">
+        <span class="ns__numero" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </span>
+        <span class="ns__passo-texto">
+          <strong>Escolher impressora</strong>
+          <small>Impressoras que atendem ao pedido</small>
+        </span>
+      </li>
+      <li class="ns__passo ns__passo--atual" aria-current="step">
+        <span class="ns__numero" aria-hidden="true">3</span>
+        <span class="ns__passo-texto">
+          <strong>Confirmar e enviar</strong>
+          <small>Revise antes de enviar</small>
+        </span>
+      </li>
+    </ol>
+
+    <div class="ns__usuario" id="ns-usuario" hidden>
+      <span class="ns__avatar" id="ns-usuario-iniciais" aria-hidden="true"></span>
+      <span class="ns__usuario-texto">
+        <strong id="ns-usuario-nome"></strong>
+        <small id="ns-usuario-papel"></small>
+      </span>
+    </div>
+  </aside>
+
+  <div class="ns__area">
+    <div class="ns__caixa cs__caixa">
+
+      <!-- Revisão do pedido -->
+      <div id="revisao">
+
+        <a class="cs__voltar" href="#/escolher-impressora">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+          Voltar para as impressoras
+        </a>
+
+        <p class="ns__etapa">Passo 3 de 3</p>
+        <h2>Confirmar e enviar</h2>
+        <p class="cs__descricao">Revise o pedido. A empresa recebe o pedido para a impressora escolhida e decide se aceita.</p>
+
+        <div class="cs__grade">
+
+          <div class="cs__coluna">
+
+            <section class="cs__bloco" aria-labelledby="titulo-impressora">
+              <div class="cs__impressora-topo">
+                <div>
+                  <p class="cs__rotulo" id="titulo-impressora">Impressora escolhida</p>
+                  <p class="cs__modelo" id="imp-modelo"></p>
+                  <p class="cs__local" id="imp-local"></p>
+                </div>
+                <a class="cs__contorno" href="#/escolher-impressora">Trocar impressora</a>
+              </div>
+
+              <div class="cs__tabela-rolagem">
+                <table class="cs__tabela">
+                  <thead>
+                    <tr>
+                      <th scope="col">Requisito</th>
+                      <th scope="col">A peça precisa</th>
+                      <th scope="col">A impressora tem</th>
+                      <th scope="col"><span class="cs__so-leitor">Situação</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="checagem"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="cs__bloco cs__bloco--observacao" aria-labelledby="titulo-observacao">
+              <div class="cs__bloco-topo">
+                <h3 id="titulo-observacao">Observação</h3>
+                <a href="#/nova-solicitacao">Editar</a>
+              </div>
+              <p class="cs__observacao" id="observacao-texto"></p>
+              <p class="cs__nota">Visível para o responsável da empresa.</p>
+            </section>
+
+          </div>
+
+          <aside class="cs__resumo" aria-labelledby="titulo-resumo">
+            <p class="cs__rotulo" id="titulo-resumo">Resumo do pedido</p>
+            <p class="cs__resumo-titulo" id="resumo-titulo"></p>
+            <dl class="cs__dados" id="dados"></dl>
+
+            <div class="cs__responsavel-bloco" id="responsavel" hidden>
+              <p class="cs__rotulo">Responsável pelo pedido</p>
+              <div class="cs__responsavel">
+                <span class="cs__avatar" id="resp-iniciais" aria-hidden="true"></span>
+                <span>
+                  <strong id="resp-nome"></strong>
+                  <small id="resp-papel"></small>
+                </span>
+              </div>
+              <p class="cs__nota cs__nota--centro">Seu nome fica registrado no pedido e a empresa o vê.</p>
+            </div>
+
+            <p class="cs__erro" id="erro-envio" role="alert" hidden></p>
+
+            <div class="cs__acoes">
+              <button type="button" class="cs__confirmar" id="botao-confirmar">Enviar solicitação</button>
+              <a class="cs__secundario" href="#/escolher-impressora">Voltar</a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+
+      <!-- Pedido enviado -->
+      <div class="cs__sucesso" id="sucesso" hidden>
+        <div class="cs__icone-ok" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2 id="sucesso-titulo" tabindex="-1">Pedido enviado!</h2>
+        <p id="sucesso-texto"></p>
+        <div class="cs__rodape cs__rodape--centro">
+          <a class="cs__secundario" href="#/nova-solicitacao">Nova solicitação</a>
+          <a class="cs__confirmar" href="#/painel-aacd">Ir para o acompanhamento</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>

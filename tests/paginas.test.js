@@ -12,17 +12,28 @@ const rotas = [...main.matchAll(/rota\('([^']+)',\s*\{([^}]*)\}/g)].map(([, cami
   pasta: cfg.match(/pasta:\s*'([^']+)'/)?.[1],
 }))
 
+// Rotas registradas no main.js cuja tela ainda não foi feita (hoje nenhuma)
+const ROTAS_SEM_TELA = new Set([])
+
 const arquivoDa = ({ pagina, pasta }, ext) =>
   resolve(RAIZ, 'pages', pasta ?? pagina, `${pagina}.${ext}`)
 
 describe('rotas do main.js', () => {
-  it.each(rotas)('$caminho tem html, css e js no lugar certo', (r) => {
+  it.each(rotas.filter((r) => !ROTAS_SEM_TELA.has(r.caminho)))(
+  '$caminho tem html, css e js no lugar certo',
+  (r) => {
     for (const ext of ['html', 'css', 'js']) {
       expect(existsSync(arquivoDa(r, ext)), arquivoDa(r, ext)).toBe(true)
     }
-  })
+  }
+)
 
-  it('todo link interno (href="#/...") aponta para uma rota registrada', () => {
+  // Telas previstas no Figma que ainda não foram feitas. Os links para elas já
+  // existem nas telas prontas; quando a rota for registrada no main.js, tire
+  // daqui (o teste abaixo cobra isso).
+  const ROTAS_PENDENTES = new Set([])
+
+  it('todo link interno (href="#/...") aponta para uma rota registrada ou pendente', () => {
     const registradas = new Set(rotas.map((r) => r.caminho))
     const quebrados = []
 
@@ -30,10 +41,18 @@ describe('rotas do main.js', () => {
       if (!existsSync(arquivoDa(r, 'html'))) continue
       const html = readFileSync(arquivoDa(r, 'html'), 'utf-8')
       for (const [, destino] of html.matchAll(/href="#(\/[^"?]*)/g)) {
-        if (!registradas.has(destino)) quebrados.push(`${r.pagina}: #${destino}`)
+        if (!registradas.has(destino) && !ROTAS_PENDENTES.has(destino)) {
+          quebrados.push(`${r.pagina}: #${destino}`)
+        }
       }
     }
     expect(quebrados).toEqual([])
+  })
+
+  it('rota pendente que já foi registrada sai da lista ROTAS_PENDENTES', () => {
+    const registradas = new Set(rotas.map((r) => r.caminho))
+    const jaFeitas = [...ROTAS_PENDENTES].filter((caminho) => registradas.has(caminho))
+    expect(jaFeitas).toEqual([])
   })
 
   it('imagens locais usadas nas telas existem', () => {

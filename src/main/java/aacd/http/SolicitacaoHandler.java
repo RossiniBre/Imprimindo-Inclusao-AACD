@@ -1,9 +1,11 @@
 package aacd.http;
 
+import aacd.dao.ConteudoSolicitacaoDao;
 import aacd.dao.EmpresaDao;
 import aacd.dao.SolicitacaoDao;
 import aacd.dao.UsuarioDao;
 import aacd.model.Empresa;
+import aacd.model.Material;
 import aacd.model.Sessao;
 import aacd.model.Usuario;
 import aacd.service.CriarSolicitacao;
@@ -22,6 +24,8 @@ import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 public class SolicitacaoHandler implements HttpHandler {
@@ -31,13 +35,16 @@ public class SolicitacaoHandler implements HttpHandler {
 
     private final GerenciadorSessoes sessoes;
     private final CriarSolicitacao criarSolicitacao;
+    private final ConteudoSolicitacaoDao conteudoDao;
     private final EmpresaDao empresaDao = new EmpresaDao();
     private final SolicitacaoDao solicitacaoDao = new SolicitacaoDao();
     private final UsuarioDao usuarioDao = new UsuarioDao();
 
-    public SolicitacaoHandler(GerenciadorSessoes sessoes, CriarSolicitacao criarSolicitacao) {
+    public SolicitacaoHandler(GerenciadorSessoes sessoes, CriarSolicitacao criarSolicitacao,
+                              ConteudoSolicitacaoDao conteudoDao) {
         this.sessoes = sessoes;
         this.criarSolicitacao = criarSolicitacao;
+        this.conteudoDao = conteudoDao;
     }
 
     @Override
@@ -119,6 +126,25 @@ public class SolicitacaoHandler implements HttpHandler {
                     return;
                 }
 
+                Material material;
+                try {
+                    material = Material.valueOf(campos.getOrDefault("material", "").trim().toUpperCase());
+                } catch (IllegalArgumentException e) {
+                    Http.erro(ex, 400, "Material inválido.");
+                    return;
+                }
+
+                LocalDate prazoDesejado = null;
+                String textoPrazo = campos.getOrDefault("prazoDesejado", "").trim();
+                if (!textoPrazo.isEmpty()) {
+                    try {
+                        prazoDesejado = LocalDate.parse(textoPrazo);
+                    } catch (DateTimeParseException e) {
+                        Http.erro(ex, 400, "Prazo desejado inválido. Use AAAA-MM-DD.");
+                        return;
+                    }
+                }
+
                 Usuario ator = usuarioDao.buscarPorId(sessao.get().getUsuarioId());
                 if (ator == null) {
                     Http.erro(ex, 401, "Não autenticado.");
@@ -130,12 +156,12 @@ public class SolicitacaoHandler implements HttpHandler {
                 if ("ADMIN".equals(ator.getPerfil())) {
                     id = criarSolicitacao.criarComoAdmin(ator, impressoraId,
                             campos.get("titulo"), campos.get("descricao"),
-                            quantidade, comprimentoMm, larguraMm, alturaMm,
+                            quantidade, material, comprimentoMm, larguraMm, alturaMm, prazoDesejado,
                             item.getName(), limitado);
                 } else {
                     id = criarSolicitacao.criar(ator.getId(), impressoraId,
                             campos.get("titulo"), campos.get("descricao"),
-                            quantidade, comprimentoMm, larguraMm, alturaMm,
+                            quantidade, material, comprimentoMm, larguraMm, alturaMm, prazoDesejado,
                             item.getName(), limitado);
                 }
 
@@ -180,9 +206,13 @@ public class SolicitacaoHandler implements HttpHandler {
                 empresaId = empresa.getId();
             }
 
+            List<SolicitacaoDao.ItemLista> lista = solicitacaoDao.listar(empresaId);
+            Map<String, ConteudoSolicitacaoDao.Medidas> medidas = conteudoDao.buscarMedidas(
+                    lista.stream().map(SolicitacaoDao.ItemLista::mongoId).toList());
+
             List<String> itens = new ArrayList<>();
-            for (SolicitacaoDao.ItemLista s : solicitacaoDao.listar(empresaId)) {
-                itens.add(Json.objeto()
+            for (SolicitacaoDao.ItemLista s : lista) {
+                var obj = Json.objeto()
                         .campo("id", s.id())
                         .campo("titulo", s.titulo())
                         .campo("status", s.status())
@@ -193,12 +223,19 @@ public class SolicitacaoHandler implements HttpHandler {
                         .campo("decididoEm", s.decididoEm())
                         .campo("finalizadoEm", s.finalizadoEm())
                         .campo("justificativa", s.justificativa())
-                        .campo("expiraEm", s.expiraEm())
-                        .build());
+                        .campo("expiraEm", s.expiraEm());
+
+                ConteudoSolicitacaoDao.Medidas m = medidas.get(s.mongoId());
+                if (m != null) {
+                    obj = obj.campo("comprimentoMm", m.comprimentoMm())
+                            .campo("larguraMm", m.larguraMm())
+                            .campo("alturaMm", m.alturaMm());
+                }
+                itens.add(obj.build());
             }
             Http.json(ex, 200, Json.lista(itens));
 
-        } catch (SQLException e) {
+        } catch (SQLException | RuntimeException e) {
             Http.erro(ex, 500, "Erro interno.");
         }
     }

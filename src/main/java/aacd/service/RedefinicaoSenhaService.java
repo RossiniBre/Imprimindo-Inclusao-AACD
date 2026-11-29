@@ -35,10 +35,10 @@ public class RedefinicaoSenhaService {
         this.enviador = enviador;
         this.sessoes = sessoes;
     }
-    
+
     public void solicitar(String emailInformado) {
         String email = EmailValidador.normalizar(emailInformado);
-        if (email == null || EmailValidador.validar(email) != null) {
+        if (email == null || EmailValidador.validarLivre(email) != null) {
             return;
         }
         executor.submit(() -> processarPedido(email));
@@ -47,25 +47,31 @@ public class RedefinicaoSenhaService {
     private void processarPedido(String email) {
         try {
             Usuario usuario = usuarioDao.buscarPorEmail(email);
-            if (usuario == null) return;
-            if (redefinicaoDao.pedidoRecente(usuario.getId(), SEGUNDOS_ENTRE_PEDIDOS)) return;
+            if (usuario == null) {
+                System.out.println("[processarPedido] nenhum usuário com o e-mail " + email);
+                return;
+            }
+            if (redefinicaoDao.pedidoRecente(usuario.getId(), SEGUNDOS_ENTRE_PEDIDOS)) {
+                System.out.println("[processarPedido] bloqueado: pedido recente (< "
+                        + SEGUNDOS_ENTRE_PEDIDOS + "s) para usuário " + usuario.getId());
+                return;
+            }
 
             String codigo = CodigoRedefinicao.gerar();
             redefinicaoDao.salvar(usuario.getId(), Senha.gerarHash(codigo), MINUTOS_VALIDADE);
 
+            System.out.println("[processarPedido] enviando para " + email);
             enviador.enviar(email,
                     ModeloEmailRedefinicao.assunto(),
                     ModeloEmailRedefinicao.html(usuario.getNome(), codigo, MINUTOS_VALIDADE),
                     ModeloEmailRedefinicao.texto(usuario.getNome(), codigo, MINUTOS_VALIDADE));
+            System.out.println("[processarPedido] enviado");
         } catch (SQLException | EmailException | RuntimeException e) {
             e.printStackTrace();
         }
     }
 
-    public void redefinir(String emailInformado, String codigo, String novaSenha) throws SQLException {
-        if (novaSenha == null || novaSenha.isBlank()) {
-            throw new IllegalArgumentException("Senha não pode estar vazia");
-        }
+    private int conferirCodigo(String emailInformado, String codigo) throws SQLException {
         String email = EmailValidador.normalizar(emailInformado);
         if (email == null || codigo == null || !codigo.trim().matches("\\d{6}")) {
             throw new IllegalArgumentException(ERRO_CODIGO);
@@ -85,6 +91,19 @@ public class RedefinicaoSenhaService {
         if (hash == null || !Senha.confere(codigo, hash)) {
             throw new IllegalArgumentException(ERRO_CODIGO);
         }
+        return id;
+    }
+
+    public void validarCodigo(String emailInformado, String codigo) throws SQLException {
+        int id = conferirCodigo(emailInformado, codigo);
+        redefinicaoDao.devolverTentativa(id);
+    }
+
+    public void redefinir(String emailInformado, String codigo, String novaSenha) throws SQLException {
+        if (novaSenha == null || novaSenha.isBlank()) {
+            throw new IllegalArgumentException("Senha não pode estar vazia");
+        }
+        int id = conferirCodigo(emailInformado, codigo);
 
         try (Connection conn = ConnectionFactory.getConnection()) {
             conn.setAutoCommit(false);

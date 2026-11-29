@@ -4,10 +4,83 @@
   display: none !important;
 }
 
-.funcionarios {
+/* A tela traz a própria barra "Painel ADM"; o cabeçalho do casco fica
+   escondido e o <main> perde o respiro para a barra encostar no topo. */
+body:has(main > .funcionarios) > header {
+  display: none;
+}
+
+main:has(> .funcionarios) {
+  padding: 2;
+}
+
+/* ---------- Barra superior ---------- */
+
+.funcionarios__barra {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 3.5rem;
+  padding: 0 1.25rem;
+  background: var(--cor-cabecalho);
+  color: var(--cor-superficie);
+}
+
+.funcionarios__barra a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.funcionarios__barra :focus-visible {
+  outline-color: var(--cor-superficie);
+}
+
+.funcionarios__marca img {
+  width: 2.625rem;
+  height: 2.625rem;
+  padding: 0.3125rem;
+  border-radius: 50%;
+  background: var(--cor-superficie);
+  object-fit: contain;
+}
+
+.funcionarios__abas {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  height: 100%;
+}
+
+.funcionarios__aba {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  border-bottom: 3px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.funcionarios__aba.ativa {
+  border-bottom-color: var(--cor-superficie);
+}
+
+.funcionarios__perfil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+
+.funcionarios__perfil:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.funcionarios__conteudo {
   max-width: 73.75rem;
   margin: 0 auto;
-  padding: 1.25rem 0.75rem 1.5rem;
+  padding: 1.5rem 1rem 2rem;
 }
 
 /* ---------- Cabeçalho da página ---------- */
@@ -244,6 +317,7 @@
 }
 
 .botao-linha {
+  min-width: 5.5rem;
   height: 2rem;
   padding: 0 0.875rem;
   border: 1px solid var(--cor-texto);
@@ -251,6 +325,7 @@
   background: var(--cor-superficie);
   font-size: 0.75rem;
   font-weight: 600;
+  text-align: center;
   transition: background 0.2s;
 }
 
@@ -298,11 +373,11 @@
 .modal-fundo {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: 1.5rem 1.625rem; 
   background: rgba(43, 43, 43, 0.55);
 }
 
@@ -322,7 +397,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.375rem;
+  margin-bottom: 1rem;
 }
 
 .modal h2 {
@@ -355,7 +430,7 @@
 }
 
 .modal__campo {
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.5rem;
 }
 
 .modal__campo label {
@@ -389,17 +464,27 @@
   border-color: var(--cor-erro);
 }
 
+.modal__campo input:disabled {
+  background: var(--cor-neutra-claro);
+  color: var(--cor-texto-suave);
+  cursor: not-allowed;
+}
+
 .modal__erro {
-  min-height: 1rem;
+  min-height: 0;
   margin-top: 0.25rem;
   font-size: 0.75rem;
   color: var(--cor-erro);
 }
 
+.modal__erro:empty {
+  display: none;
+}
+
 .modal__linha {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.875rem;
+  gap: 0.75rem;
 }
 
 .modal__aviso {
@@ -484,13 +569,61 @@
 .botao-linha--excluir {
   color: var(--cor-perigo, #c62828);
 }
+
 .botao-linha--excluir:hover {
-  background: var(--cor-perigo-fundo, #fdecea);
+  background: var(--cor-perigo-fundo, red);
 }
 
 .modal__texto {
   margin: 0 0 16px;
   line-height: 1.5;
+}
+
+.campo-senha-oculta.visivel {
+  -webkit-text-security: none;
+}
+
+.campo-senha {
+  position: relative;
+}
+
+.campo-senha input {
+  width: 100%;
+  padding-right: 48px; /* espaço para o olho não ficar sobre o texto */
+}
+
+.campo-senha__olho {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 8px;
+  color: #6b6b6b;
+  cursor: pointer;
+}
+
+.campo-senha__olho:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #2b2b2b;
+}
+
+.campo-senha__olho:focus-visible {
+  outline: 2px solid #efb000;
+  outline-offset: 1px;
+}
+
+.campo-senha__olho svg[hidden] {
+  display: none;
 }
 
 .modal__perigo {

@@ -1,9 +1,8 @@
 // Tela de login. A mesma tela serve empresa e funcionário da AACD:
-//   #/login              -> textos da empresa parceira (padrão)
-//   #/login  -> textos do funcionário da AACD
-// O back decide quem é quem pelo identificador (e-mail ou login).
 
 import { api } from '../../shared/js/api.js';
+import { salvarSessao } from '../../shared/js/sessao.js';
+import { desenharMenu } from '../../shared/js/navbar.js';
 
 const VARIANTES = {
   empresa: {
@@ -28,8 +27,6 @@ const VARIANTES = {
   },
 };
 
-// Qual variante mostrar, a partir dos parâmetros da URL
-// Login único para todos: o back decide o perfil pelo identificador
 export function variante() {
   return 'empresa';
 }
@@ -37,9 +34,9 @@ export function variante() {
 // Para onde cada perfil vai depois de entrar
 export function destinoPorPerfil(perfil) {
   switch (perfil) {
-    case 'ADMIN':       return '#/funcionarios';
+    case 'ADMIN':       return '#/painel-aacd';
     case 'FUNCIONARIO': return '#/painel-aacd';
-    case 'EMPRESA':     return '#/painel-empresa';
+    case 'EMPRESA':     return '#/impressoras';
     default:            return '#/';
   }
 }
@@ -71,8 +68,6 @@ export function iniciar(container, { params } = {}) {
   const erroGeral = container.querySelector('#erro-geral');
   const botaoEntrar = container.querySelector('#botao-entrar');
   const botaoOlho = container.querySelector('#botao-olho');
-  const olhoAberto = botaoOlho.querySelector('.login__olho-aberto');
-  const olhoFechado = botaoOlho.querySelector('.login__olho-fechado');
 
   function mostrarErro(campo, elemento, texto) {
     elemento.textContent = texto;
@@ -85,10 +80,8 @@ export function iniciar(container, { params } = {}) {
   }
 
   // Mostrar / esconder a senha
-  botaoOlho.addEventListener('click', () => {
+    botaoOlho.addEventListener('click', () => {
     const mostrando = campoSenha.classList.toggle('visivel');
-    olhoAberto.hidden = mostrando;
-    olhoFechado.hidden = !mostrando;
     botaoOlho.setAttribute('aria-pressed', String(mostrando));
     botaoOlho.setAttribute('aria-label', mostrando ? 'Esconder senha' : 'Mostrar senha');
     campoSenha.focus();
@@ -125,7 +118,10 @@ export function iniciar(container, { params } = {}) {
       const resposta = await api.login(identificador, senha);
 
       if (resposta.ok) {
-        location.hash = destinoPorPerfil(resposta.corpo?.perfil);
+        const perfil = resposta.corpo?.perfil;
+        salvarSessao({ perfil });
+        location.hash = destinoPorPerfil(perfil);
+        desenharMenu();
         return;
       }
 

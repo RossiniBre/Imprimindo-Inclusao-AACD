@@ -97,7 +97,7 @@
 
           <div class="form-check mt-4">
             <input class="form-check-input" type="checkbox" id="termos" required>
-            <label class="form-check-label link-login" for="termos">Li e aceito os <a href="#">Termos de uso</a> e a <a href="#">Política de privacidade</a></label>
+            <label class="form-check-label link-login" for="termos">Li e aceito os <a href="#" id="link-termos">Termos de uso</a></label>
           </div>
 
           <p id="erro-geral" class="text-danger small mt-3 mb-0" role="alert" hidden></p>
@@ -107,8 +107,210 @@
             <button type="submit" class="btn btn-warning btn-continuar w-50">Cadastrar</button>
           </div>
         </form>
+
+              <!-- Cadastro concluído -->
+      <div class="cadastro-sucesso" id="sucesso" hidden>
+        <div class="cadastro-sucesso__icone" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h2 id="sucesso-titulo" tabindex="-1">Cadastro concluído!</h2>
+        <p>Sua empresa foi cadastrada com sucesso. Agora é só entrar com o e-mail e a senha que você cadastrou.</p>
+        <a class="btn btn-warning btn-continuar" href="#/login">Voltar ao login</a>
+      </div>
       </div>
     </div>
 
   </div>
+
+  <!-- Modal: termos de uso -->
+<div class="termos-fundo" id="modal-termos" hidden>
+  <div class="termos-modal" role="dialog" aria-modal="true" aria-labelledby="termos-titulo" tabindex="-1">
+
+    <div class="termos-cabecalho">
+      <h2 id="termos-titulo">Termos de uso</h2>
+      <button type="button" class="termos-fechar" data-fechar-termos aria-label="Fechar">&times;</button>
+    </div>
+
+    <div class="termos-corpo" id="termos-corpo">
+
+
+      <!-- Cole TUDO isto dentro de <div class="termos-corpo" id="termos-corpo"> ... </div> -->
+
+  <h3>1. Termos e Condições de Uso</h3>
+  <p>Os presentes termos e condições de uso visam regular a utilização, por você, usuário, da plataforma Imprimindo Inclusão ("Plataforma"). Ela foi desenvolvida por Rafael Grespan de Souza, Miguel Ribeiro Dias, Breno Rossini Carbone, Matheus Fresneda Nascimento e Henrique Catelan Alexandre do grupo Imprimindo Inclusão, estudantes do Instituto Mauá de Tecnologia, em projeto de extensão em parceria com a AACD (Associação de Assistência à Criança Deficiente). A marca e o logotipo da AACD pertencem à AACD.</p>
+  <p>A Plataforma conecta a AACD a empresas que queiram doar tempo de uso de suas impressoras 3D e, se desejarem, filamento. A AACD cria solicitações de impressão, a empresa decide se aceita e, depois de a peça ficar pronta, a AACD retira o material na empresa. A Plataforma não fabrica peças, não faz a retirada e não intermedeia pagamentos.</p>
+  <ul>
+    <li>A Plataforma é destinada a empresas (pessoas jurídicas) e a funcionários e administradores da AACD;</li>
+    <li>Para a utilização dos serviços é necessário o registro do usuário e o login;</li>
+    <li>O cadastro é feito por um responsável maior de 18 anos, com poderes para representar a empresa;</li>
+    <li>Não nos responsabilizamos por danos decorrentes de falhas de acesso, transmissão ou disponibilização dos serviços, nos termos da seção Limitação de Responsabilidade.</li>
+  </ul>
+
+  <h3>2. Termo de Aceitação</h3>
+  <p>Ao se cadastrar ou usar a Plataforma, o usuário aceita e concorda com estes Termos de Uso e com a Política de Privacidade. Se não concordar, não utilize a Plataforma.</p>
+  <p>Estes Termos e a Política de Privacidade poderão ser alterados a qualquer momento. A versão atual fica sempre disponível na Plataforma, com a data de atualização. Se você continuar usando depois da mudança, entendemos que concorda com ela.</p>
+
+  <h3>3. Tratamento de Informações</h3>
+  <p>O responsável pelo tratamento (controlador) é a AACD (Associação de Assistência à Criança Deficiente), CNPJ 60.979.457/0001-11, com sede na Av. Prof. Ascendino Reis, 724, Vila Clementino, São Paulo/SP, CEP 04027-000. Após a entrega da Plataforma, a AACD é a única responsável por sua operação e pelo tratamento dos dados. Contato para assuntos de privacidade (encarregado de dados): <a href="mailto:dpo@aacd.org.br">dpo@aacd.org.br</a>.</p>
+  <p>A sua privacidade e o sigilo de suas informações são muito importantes. O tratamento de dados pessoais segue a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e os seguintes princípios:</p>
+  <ul>
+    <li>apenas para as finalidades descritas nesta política, coletando só o necessário e mostrando contatos somente quando preciso;</li>
+    <li>de forma transparente, garantindo ao titular o acesso, a correção e a consulta facilitada de seus dados;</li>
+    <li>de forma segura, com medidas técnicas para proteger os dados contra acesso não autorizado e situações acidentais ou ilícitas.</li>
+  </ul>
+  <p>Não usamos seus dados para publicidade nem os vendemos.</p>
+
+  <h4>Quais dados coletamos</h4>
+  <div class="termos-tabela-wrap">
+    <table class="termos-tabela">
+      <thead>
+        <tr><th>Titular</th><th>Dados</th><th>Quando</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Responsável da empresa</td><td>Nome, telefone, e-mail corporativo</td><td>No cadastro</td></tr>
+        <tr><td>Empresa</td><td>Razão social, CNPJ, endereço completo (CEP, UF, cidade, bairro, logradouro, número, complemento)</td><td>No cadastro</td></tr>
+        <tr><td>Todos os usuários</td><td>Senha (guardada apenas em formato criptografado, nunca em texto)</td><td>No cadastro e na troca de senha</td></tr>
+        <tr><td>Empresa</td><td>Dados das impressoras (nome, capacidades, filamentos, disponibilidade)</td><td>Ao cadastrar impressoras</td></tr>
+        <tr><td>Empresa e AACD</td><td>Justificativas de recusa, falha ou cancelamento, prazos e histórico de cada solicitação</td><td>Ao usar as solicitações</td></tr>
+        <tr><td>Funcionários da AACD</td><td>Identificador, nome e e-mail</td><td>No cadastro feito pelo administrador</td></tr>
+        <tr><td>AACD</td><td>Arquivos 3D anexados às solicitações</td><td>Ao criar solicitações</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Não coletamos dados sensíveis nem dados de crianças e adolescentes. Dados de pessoa jurídica (razão social, CNPJ) não são dados pessoais, mas nome, telefone e e-mail do responsável são.</p>
+
+  <h4>Para que usamos e em que base legal</h4>
+  <div class="termos-tabela-wrap">
+    <table class="termos-tabela">
+      <thead>
+        <tr><th>Finalidade</th><th>Base legal (LGPD, art. 7º)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Criar e manter sua conta e permitir o login</td><td>Execução de contrato ou de procedimentos preliminares (inciso V)</td></tr>
+        <tr><td>Processar solicitações de impressão e mostrar o andamento</td><td>Execução de contrato (inciso V)</td></tr>
+        <tr><td>Enviar o código de redefinição de senha</td><td>Execução de contrato (inciso V)</td></tr>
+        <tr><td>Permitir que as partes combinem a retirada da peça</td><td>Execução de contrato (inciso V)</td></tr>
+        <tr><td>Manter a segurança e evitar fraudes e abusos</td><td>Legítimo interesse (inciso IX)</td></tr>
+        <tr><td>Guardar o histórico das solicitações</td><td>Legítimo interesse (inciso IX)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Com quem compartilhamos</h4>
+  <ul>
+    <li><strong>AACD e empresas parceiras:</strong> a empresa só vê as solicitações destinadas às suas impressoras. Os contatos (telefone e e-mail) de uma parte só aparecem à outra depois que a solicitação é concluída, para combinar a retirada.</li>
+    <li><strong>Prestadores de serviço:</strong> empresas de hospedagem e de envio de e-mails contratadas pela AACD, que tratam os dados apenas para operar a Plataforma.</li>
+    <li><strong>Autoridades:</strong> quando a lei ou uma ordem judicial exigir.</li>
+  </ul>
+
+  <h4>Por quanto tempo guardamos</h4>
+  <p>Guardamos os dados enquanto a conta existir. Ao excluir a conta, os dados pessoais são removidos. O histórico das solicitações é mantido sem identificar a pessoa, para preservar o registro do projeto. Podemos manter dados por mais tempo se a lei exigir.</p>
+
+  <h4>Como protegemos</h4>
+  <p>As senhas são guardadas com hash. O servidor confere o perfil de cada usuário e se o recurso é dele a cada requisição, e a sessão expira após 1 hora sem uso. Nenhum sistema é 100% seguro. Se houver um incidente que possa causar risco relevante, avisaremos os afetados e a ANPD, como a lei exige.</p>
+
+  <h4>Seus direitos</h4>
+  <p>Você pode pedir, a qualquer momento e por meio do e-mail <a href="mailto:dpo@aacd.org.br">dpo@aacd.org.br</a>:</p>
+  <ul>
+    <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+    <li>correção de dados incompletos ou desatualizados;</li>
+    <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+    <li>informação sobre com quem compartilhamos;</li>
+    <li>eliminação dos dados, o que também pode ser feito excluindo a conta na Plataforma;</li>
+    <li>reclamação à Autoridade Nacional de Proteção de Dados (ANPD).</li>
+  </ul>
+  <p>A edição dos dados e a exclusão da conta podem ser feitas direto na Plataforma, na gestão da conta.</p>
+
+  <h3>4. Acesso a Conteúdo Restrito e Suspensão de Acesso</h3>
+  <p>O uso da Plataforma exige cadastro prévio e acesso por login e senha. Ao se cadastrar, você declara que as informações são verdadeiras e que tem autorização para agir em nome da empresa.</p>
+  <ul>
+    <li>A empresa informa razão social, CNPJ, nome do responsável, telefone, e-mail corporativo, senha e endereço (CEP, UF, cidade, bairro, logradouro, número e complemento);</li>
+    <li>O cadastro é feito diretamente pela empresa, sem aprovação prévia;</li>
+    <li>A senha é pessoal. Não a compartilhe. Tudo o que for feito com o seu login é de sua responsabilidade;</li>
+    <li>A sessão expira após 1 hora sem uso. Para recuperar a senha, enviamos um código de 6 dígitos ao e-mail cadastrado, válido por 15 minutos e com 3 tentativas;</li>
+    <li>Você pode editar seus dados e excluir sua conta quando quiser. A empresa com solicitação em andamento não pode excluir a conta, e as solicitações pendentes são canceladas na exclusão.</li>
+  </ul>
+  <p>A AACD pode desativar uma empresa que descumpra estes Termos. Também podemos suspender ou encerrar a Plataforma, ou contas que descumpram estes Termos.</p>
+
+  <h3>5. Impressoras, Solicitações, Doação e Arquivos</h3>
+
+  <h4>Impressoras cadastradas</h4>
+  <p>A empresa pode cadastrar, editar e remover suas impressoras, informando nome, capacidades, filamentos suportados, se doa o filamento e se a impressora está disponível. A empresa é responsável por manter essas informações corretas e atualizadas. Apenas impressoras marcadas como disponíveis recebem novas solicitações.</p>
+
+  <h4>Solicitações de impressão</h4>
+  <ul>
+    <li>Somente a AACD cria solicitações, escolhendo uma impressora. A solicitação começa como pendente;</li>
+    <li>A empresa pode aceitar (informando o prazo estimado) ou recusar. Toda recusa deve ter justificativa;</li>
+    <li>Se a empresa aceitar e não conseguir concluir, ela registra falha e deve informar o motivo;</li>
+    <li>Depois de concluída, recusada, falhada ou cancelada, a solicitação não é reaberta. Cria-se uma nova;</li>
+    <li>A AACD pode cancelar solicitações pendentes. Pendentes sem resposta por 60 dias são canceladas automaticamente;</li>
+    <li>Os contatos da outra parte só aparecem depois que a solicitação é concluída. A combinação de retirada acontece fora da Plataforma.</li>
+  </ul>
+
+  <h4>Doação</h4>
+  <p>A contribuição das empresas é voluntária e gratuita: doação de tempo de impressora e, opcionalmente, de filamento. Ela não gera pagamento, remuneração, vínculo de trabalho, sociedade ou exclusividade entre a empresa, a AACD e a equipe da Plataforma. Aceitar uma solicitação é sempre uma decisão da empresa. A Plataforma não emite recibo de doação nem garante benefício fiscal. Qualquer tratativa sobre isso deve ser feita diretamente com a AACD.</p>
+
+  <h4>Arquivos e peças</h4>
+  <ul>
+    <li>Só devem ser anexados às solicitações arquivos 3D aprovados pela AACD (limite de 50 MB). A homologação é feita pela AACD, fora da Plataforma;</li>
+    <li>A empresa deve usar o arquivo apenas para produzir a peça solicitada e não pode copiá-lo, divulgá-lo ou usá-lo para outro fim;</li>
+    <li>A conformidade técnica das peças produzidas é responsabilidade da AACD e das empresas, fora da Plataforma.</li>
+  </ul>
+
+  <h3>6. Responsabilidade dos Usuários</h3>
+  <ul>
+    <li>Vedado ao usuário informar dados falsos ou se passar por outra pessoa ou empresa;</li>
+    <li>Vedado ao usuário tentar invadir, sobrecarregar, copiar ou testar a segurança da Plataforma sem autorização;</li>
+    <li>Vedado ao usuário usar a Plataforma para qualquer fim ilegal ou diferente do propósito descrito nestes Termos;</li>
+    <li>Vedado ao usuário usar os contatos exibidos após a conclusão para qualquer finalidade que não seja combinar a retirada da peça;</li>
+    <li>Vedado ao usuário escrever justificativas ofensivas, discriminatórias ou ilegais.</li>
+  </ul>
+  <p>O usuário se responsabiliza pela precisão e veracidade dos dados informados e assume a guarda e o sigilo de seu login e senha.</p>
+
+  <h3>7. Propriedade Intelectual</h3>
+  <p>O código-fonte, o design e os textos da Plataforma são protegidos por direitos autorais e pertencem aos seus titulares. A marca, o nome e o logotipo da AACD pertencem à AACD e são usados na Plataforma com a autorização dela. Você não pode copiar, modificar ou distribuir a Plataforma ou essas marcas sem permissão. Os arquivos 3D enviados continuam sendo de quem os criou ou da AACD.</p>
+
+  <h3>8. Limitação de Responsabilidade</h3>
+  <p>A Plataforma é um projeto de extensão e é oferecida "como está". Dentro do que a lei permite, não garantimos:</p>
+  <ul>
+    <li>que ela funcione sem interrupções, erros ou indisponibilidades, ou que fique no ar por tempo determinado;</li>
+    <li>que as informações cadastradas por empresas e pela AACD (impressoras, prazos, disponibilidade) sejam corretas ou atuais. Os prazos são estimativas;</li>
+    <li>que uma empresa aceite, conclua ou entregue uma solicitação, nem a qualidade, a segurança ou a adequação técnica das peças impressas;</li>
+    <li>a conduta de empresas, funcionários ou terceiros, nem o que for combinado entre eles fora da Plataforma, como retirada e transporte;</li>
+    <li>que não haja perda de dados, apesar das medidas de segurança adotadas.</li>
+  </ul>
+  <p>A equipe não se responsabiliza por danos indiretos decorrentes do uso da Plataforma, salvo nos casos em que a lei não permita essa exclusão.</p>
+
+  <h3>9. Lei Aplicável e Foro</h3>
+  <p>Estes Termos seguem a lei brasileira. Para resolver qualquer disputa, fica eleito o foro da comarca de São Paulo/SP, salvo regra legal que determine outro.</p>
+
+  <h3>10. Contato</h3>
+  <p>Dúvidas sobre estes Termos ou sobre privacidade: <a href="mailto:dpo@aacd.org.br">dpo@aacd.org.br</a>.</p>
+
+  <h3>11. Sobre uso de cookies</h3>
+  <h4>O que são cookies?</h4>
+  <p>São pequenos arquivos que os sites guardam no seu navegador para identificar você durante o uso.</p>
+  <h4>Quais cookies a Plataforma usa?</h4>
+  <p>A Plataforma usa apenas o necessário para manter você conectado durante o uso. Não usamos cookies de publicidade ou rastreamento de terceiros. A Plataforma não usa scripts externos de terceiros.</p>
+  <h4>Como desativar os cookies?</h4>
+  <p>É possível desativar os cookies nas preferências do seu navegador. Sem eles, você não conseguirá permanecer conectado na Plataforma.</p>
+
+  <h3>12. Lei Geral de Proteção de Dados Pessoais (LGPD)</h3>
+  <p>Lei nº 13.709 de 14.08.2018</p>
+  <h4>O que é a Lei Geral de Proteção de Dados?</h4>
+  <p>É a lei que estabelece regras para o uso de dados pessoais de pessoas físicas por entidades públicas e privadas e garante direitos aos titulares dos dados.</p>
+  <h4>Como a Plataforma cumpre a LGPD?</h4>
+  <p>Coletamos apenas o necessário, mostramos contatos somente quando preciso, protegemos as senhas e removemos os dados pessoais quando a conta é excluída. Os direitos do titular estão descritos na seção Tratamento de Informações.</p>
+
+<p class="termos-data"><em>Data de publicação deste documento: 29/11/2026</em></p>
+    <div class="termos-rodape">
+      <button type="button" class="termos-btn" data-fechar-termos>Fechar</button>
+      <button type="button" class="termos-btn termos-btn--principal" id="termos-aceitar">Li e aceito</button>
+    </div>
+
+  </div>
+</div>
+
 </section>
