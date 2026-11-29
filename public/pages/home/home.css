@@ -14,8 +14,10 @@ body:has(main > .home) > header {
     display: none;
 }
 
+/* Imagem de chamada (antes estava duplicada; mantida a versão com altura fixa) */
 .imagem-PII {
     width: 100%;
+    max-width: 100%;
     height: 430px;
     object-fit: cover;
     object-position: center 45%;
@@ -24,7 +26,7 @@ body:has(main > .home) > header {
 }
 
 .foto-atuacao {
-    min-height: 420px;
+    min-height: 380px;
 }
 
 .foto-atuacao img {
@@ -77,23 +79,23 @@ main:has(> .home) {
 
 .nav-home { gap: 1.75rem; }
 
+/* Texto branco sobre o vermelho (contraste ~5,9:1) */
 .link-nav {
     position: relative;
     background: none;
     border: 0;
-    padding: 0.25rem 0;
+    padding: 0.5rem 0;
     font-weight: 600;
-    color: #000;
+    color: #fff;
     cursor: pointer;
-    transition: color 0.2s;
 }
 
-/* Indicador amarelo no hover */
+/* Indicador amarelo no hover/foco (o fundo não muda) */
 .link-nav::after {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -2px;
+    bottom: 0;
     width: 0;
     height: 2px;
     background: var(--cor-botao-principal);
@@ -106,26 +108,36 @@ main:has(> .home) {
 .link-nav:hover::after,
 .link-nav:focus-visible::after { width: 100%; }
 
-/* Botão Entrar: pílula só com contorno preto; no hover enche de branco */
+.link-nav:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Botão Entrar: pílula com contorno branco; no hover/foco o contorno fica amarelo */
 .link-perfil {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.4rem 1rem;
-    border: 2px solid #000;
+    border: 2px solid #fff;
     border-radius: 999px;
     background: transparent;
-    color: #000;
+    color: #fff;
     font-weight: 700;
     text-decoration: none;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    transition: border-color 0.2s;
 }
 
 .link-perfil:hover,
 .link-perfil:focus-visible {
     background: transparent;
-    border-color: #fff;
+    border-color: var(--cor-botao-principal);
     color: #fff;
+}
+
+.link-perfil:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
 }
 
 /* ===== Botão principal (usado no "Quero doar") ===== */
@@ -148,12 +160,6 @@ main:has(> .home) {
     overflow: hidden;
 }
 
-.imagem-PII {
-    border-radius: 3%;
-    max-width: 100%;
-    height: auto;
-}
-
 .texto-imagem {
     position: absolute;
     bottom: 5%;
@@ -163,6 +169,8 @@ main:has(> .home) {
     font-size: 30px;
     font-weight: 600;
     text-align: center;
+    /* garante leitura independente da foto */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.9);
 }
 
 /* ===== Nossa atuação ===== */
@@ -209,8 +217,6 @@ main:has(> .home) {
     color: var(--cor-texto);
 }
 
-.foto-atuacao { min-height: 380px; }
-
 .btn-link {
     color: var(--cor-cabecalho);
     text-decoration: none;
@@ -236,9 +242,10 @@ main:has(> .home) {
     box-shadow: 6px 0 20px rgba(0,0,0,0.12);
 }
 
+/* #595F65 sobre branco ~6,5:1 (o #6c757d anterior ficava no limite) */
 .aviso-doacao {
     font-size: 0.85rem;
-    color: #6c757d;
+    color: #595f65;
 }
 
 /* ===== Rodapé ===== */
@@ -251,13 +258,17 @@ main:has(> .home) {
     padding: 2.5rem 0 1.75rem;
 }
 
+/* Título em branco (contraste garantido) com traço amarelo mantendo a identidade */
 .rodape h6 {
+    display: inline-block;
     margin-bottom: 1rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 2px solid var(--cor-botao-principal);
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--cor-botao-principal);
+    color: #fff;
 }
 
 .rodape-link {
@@ -284,6 +295,12 @@ main:has(> .home) {
 .rodape-link:hover::after,
 .rodape-link:focus-visible::after { width: 100%; }
 
+.rodape-link:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Texto das unidades em branco (antes #d8d8d8, ~4,1:1) */
 .rodape-unidades {
     list-style: none;
     margin: 0;
@@ -291,7 +308,7 @@ main:has(> .home) {
     columns: 2;
     column-gap: 2rem;
     font-size: 0.95rem;
-    color: #d8d8d8;
+    color: #fff;
 }
 
 .rodape-unidades li {
@@ -337,6 +354,22 @@ main:has(> .home) {
     .curved-box { border-radius: 0 80px 80px 0; padding: 36px 28px; }
 }
 
+/* ===== Movimento reduzido ===== */
+@media (prefers-reduced-motion: reduce) {
+    .link-nav::after,
+    .rodape-link::after,
+    .link-perfil,
+    .btn-topo,
+    .btn-topo i {
+        transition: none;
+    }
+
+    .btn-topo:hover i,
+    .btn-topo:focus-visible i {
+        transform: none;
+    }
+}
+
 /* ===== Modo alto contraste ===== */
 body.high-contrast {
     background-color: #000000 !important;
@@ -345,15 +378,32 @@ body.high-contrast {
 
 body.high-contrast .main-header,
 body.high-contrast .card-atuacao,
-body.high-contrast .curved-box {
+body.high-contrast .curved-box,
+body.high-contrast .servico-card {
     background-color: #121212 !important;
     color: #FFFFFF !important;
     border-color: #FFFF00 !important;
 }
 
+body.high-contrast .aviso-doacao,
+body.high-contrast .institucional-subtitulo,
+body.high-contrast .servico-card p {
+    color: #FFFFFF !important;
+}
+
 body.high-contrast .rodape {
     background-color: #121212 !important;
     border-top-color: #FFFF00 !important;
+}
+
+body.high-contrast .rodape h6 {
+    color: #FFFF00 !important;
+    border-bottom-color: #FFFF00 !important;
+}
+
+body.high-contrast .rodape-link,
+body.high-contrast .rodape-unidades {
+    color: #FFFFFF !important;
 }
 
 body.high-contrast .btn-doe {

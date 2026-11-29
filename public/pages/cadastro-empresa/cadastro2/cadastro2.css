@@ -369,3 +369,55 @@ textarea.com-erro {
     flex: 1 1 0;
   }
 }
+
+.termos-corpo h4 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.termos-tabela-wrap {
+  margin: 0.75rem 0 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.5rem;
+}
+
+.termos-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.termos-tabela th,
+.termos-tabela td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.termos-tabela th {
+  background: var(--cor-neutra-claro);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.termos-tabela td {
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* primeira coluna um pouco mais larga que a segunda */
+.termos-tabela td:first-child,
+.termos-tabela th:first-child {
+  width: 55%;
+}
+
+/* no celular, deixa a tabela rolar em vez de espremer */
+@media (max-width: 37.5rem) {
+  .termos-tabela { min-width: 32rem; }
+}

@@ -60,16 +60,13 @@
         <p class="modal__erro-geral" id="erro-modal" role="alert" hidden></p>
 
         <div class="modal__rodape">
-          <button type="button" class="modal__secundario" data-fechar>Fechar</button>
+          <button type="button" class="modal__secundario modal__remover" id="botao-remover">Remover</button>
           <button type="button" class="botao-confirmar" id="botao-aceitar">Aceitar</button>
         </div>
       </div>
 
       <div id="modal-confirmar" hidden>
-        <p class="modal__aviso">
-          Ao aceitar, a doação <strong>sai desta lista</strong>. Combine a retirada ou a entrega com a empresa
-          pelos contatos acima antes de confirmar.
-        </p>
+        <p class="modal__aviso" id="texto-confirmar"></p>
         <p class="modal__erro-geral" id="erro-confirmar" role="alert" hidden></p>
         <div class="modal__rodape">
           <button type="button" class="modal__secundario" id="botao-voltar">Voltar</button>

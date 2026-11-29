@@ -660,3 +660,49 @@
     grid-template-columns: 1fr;
   }
 }
+
+.modal__remover {
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+.modal__remover:hover {
+  background: var(--cor-erro-claro);
+}
+
+/* Aceitar e Confirmar aceite: amarelo dos botões principais */
+.doacoes #botao-aceitar,
+.doacoes #botao-confirmar {
+  background: var(--cor-botao-principal);
+  color: var(--cor-texto);
+  font-weight: 700;
+  border: 0;
+  transition: background 0.2s;
+}
+
+.doacoes #botao-aceitar:hover:not(:disabled),
+.doacoes #botao-confirmar:hover:not(:disabled) {
+  background: var(--cor-botao-principal-hover);
+}
+
+/* Confirmar remoção: vermelho */
+.doacoes #botao-confirmar.botao-confirmar--remover {
+  background: var(--cor-erro);
+  color: #fff;
+}
+
+.doacoes #botao-confirmar.botao-confirmar--remover:hover:not(:disabled) {
+  background: var(--cor-erro);
+  filter: brightness(0.9);
+}
+
+.doacoes #botao-confirmar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.doacoes #botao-aceitar:focus-visible,
+.doacoes #botao-confirmar:focus-visible {
+  outline: 2px solid var(--cor-texto);
+  outline-offset: 2px;
+}

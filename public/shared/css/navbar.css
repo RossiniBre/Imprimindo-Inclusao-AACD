@@ -164,3 +164,56 @@ html {
     height: 40px;
     fill: currentColor;
 }
+
+.menu a {
+    color: #fff;                 /* era #000 */
+    text-decoration: none;
+}
+
+.menu nav a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-weight: 600;
+    cursor: pointer;
+    /* sem opacity: ela derrubava o contraste */
+}
+
+/* hover: sublinhado, o fundo e a cor não mudam */
+.menu nav a:hover {
+    text-decoration: none;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}
+
+/* ativo: negrito + barra amarela (indicador) */
+.menu nav a.ativo,
+.menu nav a.ativo:hover {
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* foco do teclado (faltava nos links do menu) */
+.menu nav a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+/* ícone de perfil: branco; hover e ativo em amarelo */
+.menu a[aria-label="Minha conta"] {
+    color: #fff;                 /* era #000 com opacity 0.85 */
+    opacity: 1;
+}
+
+.menu a[aria-label="Minha conta"]:hover,
+.menu a[aria-label="Minha conta"].ativo {
+    color: #ffd900;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu__indicador,
+    .menu a[aria-label="Minha conta"] {
+        transition: none;
+    }
+}

@@ -56,18 +56,27 @@ export function linkWhatsapp(d) {
   return numero ? `https://wa.me/${numero}?text=${encodeURIComponent(mensagemDoacao(d))}` : null;
 }
 
-export function linkEmail(d) {
+export function mensagemAceite(d) {
+  const nome = d.empresa?.nome ?? 'empresa parceira';
+  return `Olá, ${nome}! Aqui é da AACD. Aceitamos a sua doação ${numeroDoacao(d.id)} `
+    + `(${resumoItens(d)}), feita pela plataforma Imprimindo Inclusão. Muito obrigado! `
+    + `Para combinarmos a retirada ou a entrega, responda este e-mail ou, se preferir, `
+    + `aguarde: nossa equipe também vai entrar em contato com você.`;
+}
+
+function linkGmail(d, assunto, corpo) {
   const email = d.empresa?.email;
   if (!email) return null;
-  const assunto = `Doação ${numeroDoacao(d.id)} - AACD`;
-  const params = new URLSearchParams({
-    view: 'cm',
-    fs: '1',
-    to: email,
-    su: assunto,
-    body: mensagemDoacao(d),
-  });
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: assunto, body: corpo });
   return `https://mail.google.com/mail/?${params}`;
+}
+
+export function linkEmail(d) {
+  return linkGmail(d, `Doação ${numeroDoacao(d.id)} - AACD`, mensagemDoacao(d));
+}
+
+export function linkEmailAceite(d) {
+  return linkGmail(d, `Doação ${numeroDoacao(d.id)} aceita - AACD`, mensagemAceite(d));
 }
 
 export function linkMapa(endereco) {
@@ -100,6 +109,10 @@ export function iniciar(container) {
   let parceirosPorId = {};
   let tipoAtivo = '';
   let doacaoAberta = null;
+
+  let modo = 'aceitar';   // 'aceitar' | 'remover'
+  const botaoRemover = container.querySelector('#botao-remover');
+  const textoConfirmar = container.querySelector('#texto-confirmar');
 
   const filtros = container.querySelectorAll('.filtro');
   const avisoGeral = container.querySelector('#aviso-geral');
@@ -300,46 +313,79 @@ export function iniciar(container) {
     if (botao) abrirDetalhes(Number(botao.dataset.id));
   });
 
-  botaoAceitar.addEventListener('click', () => {
+  function abrirConfirmacao(novoModo) {
+    modo = novoModo;
+    const temEmail = Boolean(doacaoAberta && linkEmailAceite(doacaoAberta));
+
+    if (modo === 'aceitar') {
+      textoConfirmar.textContent = temEmail
+        ? 'Vamos abrir um e-mail para a empresa avisando que a doação foi aceita. Envie o e-mail e a doação sai desta lista.'
+        : 'Esta empresa não tem e-mail cadastrado, então nenhum aviso será aberto. Use o WhatsApp ou outro contato para avisá-la. A doação sai desta lista.';
+      botaoConfirmar.textContent = 'Confirmar aceite';
+    } else {
+      textoConfirmar.textContent = 'A empresa não será avisada. A doação sai desta lista. Se quiser falar com ela antes, volte e use os contatos.';
+      botaoConfirmar.textContent = 'Confirmar remoção';
+    }
+
+    botaoConfirmar.classList.toggle('botao-confirmar--remover', modo === 'remover');   // <- nova linha
+
     detalhes.hidden = true;
     confirmar.hidden = false;
     botaoConfirmar.focus();
-  });
+  }
+
+  botaoAceitar.addEventListener('click', () => abrirConfirmacao('aceitar'));
+  botaoRemover.addEventListener('click', () => abrirConfirmacao('remover'));
 
   botaoVoltar.addEventListener('click', () => {
     confirmar.hidden = true;
     detalhes.hidden = false;
-    botaoAceitar.focus();
+    (modo === 'aceitar' ? botaoAceitar : botaoRemover).focus();
   });
 
-  botaoConfirmar.addEventListener('click', async () => {
-    if (!doacaoAberta) return;
-    const d = doacaoAberta;
-    erroConfirmar.hidden = true;
-    botaoConfirmar.disabled = true;
-    botaoConfirmar.textContent = 'Confirmando...';
+ botaoConfirmar.addEventListener('click', async () => {
+  if (!doacaoAberta) return;
+  const d = doacaoAberta;
+  const rotulo = modo === 'aceitar' ? 'Confirmar aceite' : 'Confirmar remoção';
+  const linkAceite = modo === 'aceitar' ? linkEmailAceite(d) : null;
 
-    try {
-      const resposta = await api.excluirDoacao(d.id);
-      if (resposta.ok) {
-        modal.fechar();
-        avisoSucesso.textContent = `Doação ${numeroDoacao(d.id)} de ${d.empresa?.nome ?? 'empresa parceira'} aceita e retirada da lista.`;
-        avisoSucesso.hidden = false;
-        await carregar();
-        return;
-      }
-      if (resposta.status === 401) {
-        location.hash = '#/login';
-        return;
-      }
-      erroConfirmar.textContent = resposta.corpo?.erro ?? 'Não foi possível concluir. Tente de novo.';
-    } catch {
-      erroConfirmar.textContent = 'Sem conexão com o servidor. Tente de novo em instantes.';
+  // Abre a aba já no clique: depois do await o navegador pode bloquear o pop-up
+  const aba = linkAceite ? window.open('', '_blank') : null;
+
+  erroConfirmar.hidden = true;
+  botaoConfirmar.disabled = true;
+  botaoConfirmar.textContent = 'Confirmando...';
+
+  try {
+    const resposta = await api.excluirDoacao(d.id);
+    if (resposta.ok) {
+      if (aba) aba.location.href = linkAceite;
+      modal.fechar();
+      const nome = d.empresa?.nome ?? 'empresa parceira';
+      const base = `Doação ${numeroDoacao(d.id)} de ${nome}`;
+      avisoSucesso.textContent = modo === 'remover'
+        ? `${base} removida da lista.`
+        : linkAceite
+          ? `${base} aceita e retirada da lista. Envie o e-mail que abriu para avisar a empresa.`
+          : `${base} aceita e retirada da lista.`;
+      avisoSucesso.hidden = false;
+      await carregar();
+      return;
     }
-    erroConfirmar.hidden = false;
-    botaoConfirmar.disabled = false;
-    botaoConfirmar.textContent = 'Confirmar aceite';
-  });
+    aba?.close();
+    if (resposta.status === 401) {
+      location.hash = '#/login';
+      return;
+    }
+    erroConfirmar.textContent = resposta.corpo?.erro ?? 'Não foi possível concluir. Tente de novo.';
+  } catch {
+    aba?.close();
+    erroConfirmar.textContent = 'Sem conexão com o servidor. Tente de novo em instantes.';
+  }
+  erroConfirmar.hidden = false;
+  botaoConfirmar.disabled = false;
+  botaoConfirmar.textContent = rotulo;
+});
 
   carregar();
 }
