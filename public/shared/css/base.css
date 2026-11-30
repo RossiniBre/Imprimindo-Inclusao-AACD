@@ -109,6 +109,29 @@ input, select, textarea {
   background: var(--cor-superficie);
 }
 
+.pular {
+  position: absolute;
+  left: .5rem;
+  top: -4rem;
+  padding: .6rem 1rem;
+  background: #fff;
+  color: #171717;
+  border-radius: 8px;
+  z-index: 2000;
+}
+.pular:focus {
+  top: .5rem;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+:focus-visible {
+  outline: 3px solid #1F6FB5;
+  outline-offset: 2px;
+}
+
 /* Respeita quem reduz movimento no sistema */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

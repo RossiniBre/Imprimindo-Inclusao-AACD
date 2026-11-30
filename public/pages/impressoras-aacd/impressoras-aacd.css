@@ -888,3 +888,16 @@
     width: 100%;
   }
 }
+
+#modal-filtros .botao-confirmar {
+  background-color: var(--laranja, #F2B400);
+  border: 1px solid var(--laranja, #F2B400);
+  color: #171717;
+}
+
+#modal-filtros .botao-confirmar:hover,
+#modal-filtros .botao-confirmar:active {
+  background-color: var(--laranja-escuro, #D69E00);
+  border-color: var(--laranja-escuro, #D69E00);
+  color: #171717;
+}
