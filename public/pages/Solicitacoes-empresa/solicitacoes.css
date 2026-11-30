@@ -1953,3 +1953,21 @@ body {
     flex: 0 0 auto;
   }
 }
+
+/* Aceitar / Concluir / Confirmar */
+#modalSolicitacao .btn-success {
+  color: #171717;
+  background: var(--laranja);
+  border: 1.5px solid var(--laranja);
+}
+
+#modalSolicitacao .btn-success:hover,
+#modalSolicitacao .btn-success:focus-visible,
+#modalSolicitacao .btn-success:active {
+  color: #171717;
+  background: var(--laranja-escuro);
+  border-color: var(--laranja-escuro);
+}
+
+.btn-confirm { background-color: var(--laranja); border-color: var(--laranja); color: #171717; }
+.btn-confirm:hover { background-color: var(--laranja-escuro); border-color: var(--laranja-escuro); color: #171717; }
